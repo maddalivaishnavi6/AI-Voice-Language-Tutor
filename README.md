@@ -1,21 +1,25 @@
 # 🎤 AI Voice Language Tutor
 
-Speak naturally. Learn confidently. Improve with AI.
+**Speak naturally. Learn confidently. Improve with AI.**
+
+An AI-powered English speaking practice application that allows users to speak through their microphone and receive instant AI-powered feedback on their English.
+
+---
 
 ## 📌 About the Project
 
-AI Voice Language Tutor is an AI-powered English language learning application.
+AI Voice Language Tutor helps learners practice spoken English using a microphone.
 
-It allows users to speak English using their microphone and receive AI-powered feedback on their spoken sentences.
+The application records the user's speech, processes the audio, and uses **Google Gemini AI** to analyze the spoken English.
 
-The application analyzes the user's speech and provides:
+It provides:
 
-- Speech transcription
-- Grammar feedback
-- Vocabulary feedback
-- Corrected sentence
-- Overall feedback
-- AI voice correction
+- 🎤 Speech transcription
+- ✏️ Sentence correction
+- 📚 Grammar feedback
+- 💡 Vocabulary feedback
+- 🌟 Overall feedback
+- 🔊 AI voice correction
 
 ---
 
@@ -31,15 +35,15 @@ The recorded speech is processed and converted into text.
 
 ### 🤖 AI Language Analysis
 
-Gemini AI analyzes the user's English and provides useful language-learning feedback.
+Gemini AI analyzes the user's spoken English and provides language-learning feedback.
 
 ### ✏️ Sentence Correction
 
-The application provides a corrected or more natural version of the user's sentence when improvement is needed.
+The application provides a corrected or more natural version of the sentence when improvement is needed.
 
 ### 📚 Grammar Feedback
 
-The AI explains grammar issues and helps the learner understand how to improve.
+The AI explains grammar usage and helps learners understand how they can improve.
 
 ### 💡 Vocabulary Feedback
 
@@ -47,7 +51,7 @@ The AI evaluates vocabulary usage and can suggest more natural alternatives.
 
 ### 🌟 Overall Feedback
 
-The learner receives a short overall assessment of their English.
+The learner receives a concise overall assessment of their spoken English.
 
 ### 🔊 AI Voice Correction
 
@@ -55,55 +59,37 @@ The corrected sentence can be played as audio so the learner can listen to the r
 
 ### 🎨 Interactive Interface
 
-The application provides a simple and colorful interface designed for easy speaking practice.
+The application provides a colorful and user-friendly interface designed for easy speaking practice.
 
 ---
 
 ## 🏗️ How It Works
 
-The application follows this flow:
+The application follows this pipeline:
 
+```text
 🎤 User speaks
-
-↓
-
-🎧 Browser records the voice
-
-↓
-
-📤 Audio is sent to the FastAPI backend
-
-↓
-
+       ↓
+🎧 Browser records audio
+       ↓
+📤 Audio is sent to FastAPI backend
+       ↓
 📝 Speech is converted into text
-
-↓
-
+       ↓
 🤖 Gemini AI analyzes the English
-
-↓
-
-✏️ Corrected sentence is generated
-
-↓
-
-📚 Grammar feedback is generated
-
-↓
-
-💡 Vocabulary feedback is generated
-
-↓
-
-🌟 Overall feedback is generated
-
-↓
-
-🔊 Corrected sentence is converted to audio
-
-↓
-
+       ↓
+✏️ Sentence correction
+       ↓
+📚 Grammar feedback
+       ↓
+💡 Vocabulary feedback
+       ↓
+🌟 Overall feedback
+       ↓
+🔊 Corrected sentence converted to audio
+       ↓
 👤 User listens and learns
+```
 
 ---
 
@@ -121,6 +107,7 @@ The application follows this flow:
 - Python
 - FastAPI
 - Uvicorn
+- python-multipart
 
 ### AI
 
@@ -146,258 +133,359 @@ AI-Voice-Language-Tutor/
 ├── README.md
 ├── .env.example
 └── .gitignore
-🔐 .env and .venv are kept locally and should not be uploaded to GitHub.
+```
 
-🚀 Setup Instructions
-1. Install Python
+🔐 **Security:** `.env` and `.venv` are kept locally and should not be uploaded to GitHub. They are excluded using `.gitignore`.
+
+---
+
+# 🚀 Setup Instructions
+
+## 1. Install Python
 
 Make sure Python 3.10 or a newer compatible version is installed.
 
 Check your Python version:
 
+```bash
 python --version
-2. Clone the Repository
+```
 
-After the GitHub repository is created, clone it using:
+---
 
+## 2. Clone the Repository
+
+Clone the GitHub repository:
+
+```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-Then enter the project folder:
+Enter the project folder:
 
+```bash
 cd AI-Voice-Language-Tutor
-3. Create a Virtual Environment
+```
+
+---
+
+## 3. Create a Virtual Environment
 
 Run:
 
+```bash
 python -m venv .venv
-4. Activate the Virtual Environment
-Windows PowerShell
+```
+
+---
+
+## 4. Activate the Virtual Environment
+
+### Windows PowerShell
+
+```powershell
 .venv\Scripts\Activate.ps1
-Windows Command Prompt
+```
+
+### Windows Command Prompt
+
+```cmd
 .venv\Scripts\activate
+```
 
 After activation, you should see:
 
+```text
 (.venv)
+```
 
 in the terminal.
 
-5. Install Dependencies
+---
+
+## 5. Install Dependencies
 
 Run:
 
+```bash
 python -m pip install fastapi uvicorn python-multipart google-genai
+```
 
-The main dependencies are:
+Main dependencies:
 
-FastAPI
-Uvicorn
-python-multipart
-Google GenAI
-🔑 API Key Setup
+- FastAPI
+- Uvicorn
+- python-multipart
+- Google GenAI
 
-The application requires a Gemini API key.
+---
+
+# 🔑 API Key Setup
+
+The application requires a **Gemini API key**.
 
 Create a file named:
 
+```text
 .env
+```
 
 in the main project folder.
 
 Add:
 
+```text
 GEMINI_API_KEY=your_gemini_api_key_here
+```
 
-Replace your_gemini_api_key_here with your actual Gemini API key.
+Replace:
 
-⚠️ Important Security Rule
+```text
+your_gemini_api_key_here
+```
 
-Never upload your real .env file or API key to GitHub.
+with your actual Gemini API key.
 
-The .env file should be included in .gitignore.
+### ⚠️ Important Security Rule
 
-▶️ Running the Application
+**Never upload your real `.env` file or API key to GitHub.**
+
+The `.env` file should remain local and is included in `.gitignore`.
+
+The repository contains `.env.example` as a safe template.
+
+---
+
+# ▶️ Running the Application
 
 The application has two parts:
 
-FastAPI backend
-Frontend website
+1. FastAPI backend
+2. Frontend website
 
 Both need to be running.
 
-6. Start the Backend
+---
+
+## 6. Start the Backend
 
 Open a terminal inside the project folder.
 
 Run:
 
+```bash
 python -m uvicorn app.main:app --reload --port 8001
+```
 
 The backend will run at:
 
+```text
 http://127.0.0.1:8001
+```
 
 You should see:
 
+```text
 Application startup complete.
-Important
+```
 
-Keep this terminal open.
+### Important
 
-7. Start the Frontend
+Keep this terminal open while using the application.
 
-Open a second terminal in the project folder.
+---
+
+## 7. Start the Frontend
+
+Open a **second terminal** in the project folder.
 
 Run:
 
+```bash
 python -m http.server 5500
+```
 
 Then open this address in your browser:
 
+```text
 http://127.0.0.1:5500/index.html
-🎤 How to Use
-Step 1
+```
+
+> `127.0.0.1` is a local address. It works on the computer where the frontend server is running.
+
+---
+
+# 🎤 How to Use
+
+### Step 1
 
 Open the website.
 
-Step 2
+### Step 2
 
 Allow microphone permission when the browser asks.
 
-Step 3
+### Step 3
 
 Click the:
 
-🎤 Microphone button
+**🎤 Microphone button**
 
-Step 4
+### Step 4
 
 Speak an English sentence.
 
 For example:
 
+```text
 I am learning English every day.
-Step 5
+```
 
-Click the stop button.
+### Step 5
 
-Step 6
+Stop the recording.
+
+### Step 6
 
 Click:
 
-✨ Analyze My English
-Step 7
+**✨ Analyze My English**
+
+### Step 7
 
 Wait for the AI analysis.
 
 The application will display:
 
-🎤 What You Said
+### 🎤 What You Said
 
 Your speech transcription.
 
-✅ Corrected Sentence
+### ✅ Corrected Sentence
 
 A corrected or improved sentence when necessary.
 
-📚 Grammar Feedback
+### 📚 Grammar Feedback
 
-Explanation of grammar usage.
+An explanation of grammar usage.
 
-💡 Vocabulary Feedback
+### 💡 Vocabulary Feedback
 
 Vocabulary analysis and suggestions.
 
-🌟 Overall Feedback
+### 🌟 Overall Feedback
 
 Overall learning feedback.
 
-🔊 AI Voice Correction
+### 🔊 AI Voice Correction
 
 Audio of the corrected sentence.
 
-🧠 AI Approach
+---
+
+# 🧠 AI Approach
 
 Gemini AI is used to analyze the learner's spoken English.
 
 The AI evaluates:
 
-Grammar
-Sentence structure
-Vocabulary
-Naturalness
-Sentence usage
-Overall clarity
+- Grammar
+- Sentence structure
+- Vocabulary
+- Naturalness
+- Sentence usage
+- Overall clarity
 
-The feedback is presented in separate sections to make it easy for learners to understand.
+The feedback is presented in separate sections so learners can easily understand their mistakes and improvements.
 
 The application is designed to avoid unnecessary corrections when a sentence is already grammatically correct and natural.
 
-🛡️ Error Handling
+---
+
+# 🛡️ Error Handling
 
 The application handles common issues such as:
 
-Microphone permission errors
-Missing audio
-Audio processing errors
-Backend connection errors
-Invalid requests
-AI processing errors
+- Microphone permission errors
+- Missing audio
+- Audio processing errors
+- Backend connection errors
+- Invalid requests
+- AI processing errors
 
 The frontend displays an error message when the analysis cannot be completed.
 
-⚙️ Assumptions
+---
+
+# ⚙️ Assumptions
 
 The application assumes that:
 
-The user has a working microphone.
-The browser supports microphone recording.
-Microphone permission is granted.
-Internet access is available.
-A valid Gemini API key is configured.
-The FastAPI backend is running on port 8001.
-The frontend is running on port 5500.
-⚠️ Limitations
-The application requires an active internet connection for Gemini API processing.
-A valid Gemini API key is required.
-Speech transcription accuracy may decrease because of background noise, unclear speech, or poor microphone quality.
-The current application primarily focuses on English language practice.
-AI-generated feedback may occasionally require human judgment.
-The current version does not permanently store learner progress.
-Long or unclear recordings may produce less accurate transcription or analysis.
-The application is a learning prototype and is not intended to replace professional language assessment or certification.
-🚀 Future Improvements
+- The user has a working microphone.
+- The browser supports microphone recording.
+- Microphone permission is granted.
+- Internet access is available.
+- A valid Gemini API key is configured.
+- The FastAPI backend is running on port 8001.
+- The frontend is running on port 5500.
+
+---
+
+# ⚠️ Limitations
+
+- The application requires an active internet connection for Gemini API processing.
+- A valid Gemini API key is required.
+- Speech transcription accuracy may decrease because of background noise, unclear speech, or poor microphone quality.
+- The current application primarily focuses on English language practice.
+- AI-generated feedback may occasionally require human judgment.
+- The current version does not permanently store learner progress.
+- Long or unclear recordings may produce less accurate transcription or analysis.
+- The application is a learning prototype and is not intended to replace professional language assessment or certification.
+
+---
+
+# 🚀 Future Improvements
 
 Possible future improvements include:
 
-📈 Learner progress tracking
-📊 Speaking performance scores
-🏆 Achievement badges
-🎯 Adaptive learning difficulty
-🌍 Multiple language support
-💬 AI conversation practice
-📅 Learning history
-🔊 Multiple AI voice options
-🗣️ Pronunciation-focused feedback
-📱 Improved mobile experience
-🔐 Security
+- 📈 Learner progress tracking
+- 📊 Speaking performance scores
+- 🏆 Achievement badges
+- 🎯 Adaptive learning difficulty
+- 🌍 Multiple language support
+- 💬 AI conversation practice
+- 📅 Learning history
+- 🔊 Multiple AI voice options
+- 🗣️ Pronunciation-focused feedback
+- 📱 Improved mobile experience
+
+---
+
+# 🔐 Security
 
 The Gemini API key is stored using an environment variable instead of being hard-coded into the application.
 
-The real .env file must never be committed to GitHub.
+The real `.env` file must never be committed to GitHub.
 
-🤖 AI Coding Assistant Disclosure
+The `.gitignore` file prevents sensitive local files such as `.env` and `.venv` from being tracked.
+
+---
+
+# 🤖 AI Coding Assistant Disclosure
 
 AI coding assistance was used during development for coding guidance, debugging support, UI development assistance, and documentation support.
 
 The final project was reviewed and tested by the developer.
 
-🎯 Project Objective
+---
+
+# 🎯 Project Objective
 
 The objective of this project is to demonstrate how speech processing and large language models can be combined to create an interactive English language learning experience.
 
 The complete pipeline is:
 
+```text
 Speech
   ↓
 Transcription
@@ -409,5 +497,6 @@ Grammar & Vocabulary Feedback
 Sentence Correction
   ↓
 Text-to-Speech
+```
 
 The goal is to provide learners with an interactive way to practice English and receive immediate AI-powered feedback.
