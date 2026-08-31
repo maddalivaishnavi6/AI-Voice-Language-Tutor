@@ -149,8 +149,7 @@ AI-Voice-Language-Tutor/
 ├── .env.example
 │
 ├── .gitignore
-│
-└── .env
+
 .env and .venv should not be uploaded to GitHub.
 
 🚀 Setup Instructions
