@@ -158,7 +158,7 @@ python --version
 Clone the GitHub repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/maddalivaishnavi6/AI-Voice-Language-Tutor.git
 ```
 
 Enter the project folder:
