@@ -143,14 +143,10 @@ AI-Voice-Language-Tutor/
 │   └── main.py
 │
 ├── index.html
-│
 ├── README.md
-│
 ├── .env.example
-│
-├── .gitignore
-
-.env and .venv should not be uploaded to GitHub.
+└── .gitignore
+🔐 .env and .venv are kept locally and should not be uploaded to GitHub.
 
 🚀 Setup Instructions
 1. Install Python
